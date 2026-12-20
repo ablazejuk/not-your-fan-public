@@ -36,11 +36,13 @@ These events use the fixed identifier `not-your-fan`, which is the same for all 
 
 The Mixpanel request sets `ip=0` to ask Mixpanel not to use the request IP address to infer event properties such as geolocation. The request still travels over the internet, so Mixpanel's systems may receive technical connection data, including an IP address, as described in its policies.
 
+Mixpanel may also record technical request metadata, including the browser's raw User-Agent string, which can indicate the browser and operating system. This metadata comes from the network request, not from Instagram account data.
+
 ## Error Diagnostics
 
 If you opt in to error diagnostics, the extension uses [Sentry](https://sentry.io/privacy/) in production to diagnose errors and improve reliability. Diagnostic events may include the error type and a sanitized stack trace, the extension version, the production environment, and the extension context (such as the popup or background process).
 
-Before an event is sent, the extension removes exception messages, user information, request data, cookies, headers, breadcrumbs, and source-code context. Stack traces may retain extension source file paths, function names, and line numbers. Sentry may receive technical connection data as part of handling the request.
+Before an event is sent, the extension removes exception messages, user information, request data, cookies, headers, breadcrumbs, and source-code context. Stack traces may retain extension source file paths, function names, and line numbers. Sentry may receive technical connection data, such as an IP address and browser User-Agent, as part of handling the request.
 
 ## Third-Party Services
 
