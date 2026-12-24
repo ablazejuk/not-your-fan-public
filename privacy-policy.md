@@ -28,7 +28,7 @@ If you opt in to product analytics, the extension uses [Mixpanel](https://mixpan
 - `non_followers_sort_changed` (includes the selected sorting method)
 - `verified_filter_changed` (includes whether verified users are shown)
 - `profiles_opened` (includes the list category, segment, and a coarse count range)
-- `selection_limit_reached` (indicates that selection exceeded ten and includes the list category)
+- `selection_limit_reached` (indicates that selection exceeded ten, includes the list category, and sends the fixed `11+` bucket)
 
 List categories are limited to followers, following, non-followers, ignored, and unavailable. Count ranges are coarse (`1-5`, `6-10`, or `11+`); profile-opening and unfollow counts are limited to `1-5` and `6-10`. The ignored list has no new/removed segment.
 
